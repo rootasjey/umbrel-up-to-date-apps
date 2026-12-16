@@ -10,8 +10,8 @@ services:
     user: "1000:1000"
     entrypoint: ["/bin/sh", "-ec"]
     command: |
-      if [ ! -s /etc/radicale/users ]; then
-        printf '%s\n' "$$APP_PASSWORD" | htpasswd -B -i -c /etc/radicale/users radicale
+      if [ ! -s /var/lib/radicale/users ]; then
+        printf '%s\n' "$$APP_PASSWORD" | htpasswd -B -i -c /var/lib/radicale/users radicale
       fi
       exec /app/bin/python /app/bin/radicale \
         --hosts 0.0.0.0:5232,[::]:5232 \
