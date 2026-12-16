@@ -10,8 +10,10 @@ Le paquet dépend de Radicale et utilise le réseau `umbrel-calendar-dav`.
 Après installation, ouvre les données de l’app dans Umbrel, sous
 `/Apps/up-to-date-calendar-feed-sync/data`.
 
-1. Crée un fichier `radicale-password` contenant uniquement le mot de passe
-   de l’app Radicale. Utilise le compte `radicale` par défaut.
+1. Dans les réglages avancés du service `worker`, définis
+   `RADICALE_PASSWORD` avec le mot de passe de l’app Radicale. Le fichier
+   local `radicale-password` est également accepté. Utilise le compte
+   `radicale` par défaut.
 2. Le fichier `calendars.json` est créé au premier démarrage. Il contient
    l’adresse du serveur, l’intervalle en heures et les abonnements.
 3. Redémarre Calendar Feed Sync depuis Umbrel après modification pour lancer

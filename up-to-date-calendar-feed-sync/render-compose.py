@@ -14,6 +14,8 @@ header = """services:
     image: python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
     user: "1000:1000"
     init: true
+    environment:
+      RADICALE_PASSWORD: ${RADICALE_PASSWORD:-}
     entrypoint: ["python", "-u", "-c"]
     command:
       - |

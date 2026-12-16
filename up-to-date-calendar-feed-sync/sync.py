@@ -292,11 +292,11 @@ def event_uid_from_calendar(data):
 
 
 def sync_all():
-    if not PASSWORD.exists():
-        raise ValueError("Fichier radicale-password manquant dans les données de l’app")
-    password = PASSWORD.read_text().rstrip("\r\n")
+    password = os.environ.get("RADICALE_PASSWORD", "")
+    if not password and PASSWORD.exists():
+        password = PASSWORD.read_text().rstrip("\r\n")
     if not password:
-        raise ValueError("Mot de passe Radicale vide")
+        raise ValueError("Configure le mot de passe Radicale dans les réglages de l’app")
     config = read_json(CONFIG, DEFAULT_CONFIG)
     validate_config(config)
     credentials = (config["username"] + ":" + password).encode()
