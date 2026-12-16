@@ -1,0 +1,22 @@
+manifestVersion: 2.0
+id: up-to-date-calendar-feed-sync
+name: Calendar Feed Sync
+icon: https://raw.githubusercontent.com/rootasjey/umbrel-up-to-date-apps/main/up-to-date-calendar-feed-sync/icon.svg
+category: automation
+version: "0.1.0"
+tagline: Synchronize ICS feeds to CalDAV
+description: >-
+  Periodically copies configured ICS calendar feeds into dedicated Radicale
+  calendars. Manage subscriptions in the persistent calendars.json file.
+developer: rootasjey
+website: https://github.com/rootasjey/umbrel-up-to-date-apps
+repo: https://github.com/rootasjey/umbrel-up-to-date-apps
+support: https://github.com/rootasjey/umbrel-up-to-date-apps/issues
+submitter: rootasjey
+submission: https://github.com/rootasjey/umbrel-up-to-date-apps
+port: 8789
+path: ""
+storage:
+  dataRoot: data
+dependencies:
+  - up-to-date-calendar-radicale
