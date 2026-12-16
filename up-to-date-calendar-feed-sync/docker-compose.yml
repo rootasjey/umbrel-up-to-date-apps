@@ -17,6 +17,7 @@ services:
           import base64
           import hashlib
           import html
+          import io
           import json
           import logging
           import os
@@ -27,6 +28,7 @@ services:
           import urllib.parse
           import urllib.request
           import xml.etree.ElementTree as ET
+          import zipfile
           from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
           from pathlib import Path
 
@@ -307,16 +309,86 @@ services:
               return values[0] if values and len(set(values)) == 1 else None
 
 
-          def sync_all():
+          def credentials_for(config):
               password = os.environ.get("RADICALE_PASSWORD", "")
               if not password and PASSWORD.exists():
                   password = PASSWORD.read_text().rstrip("\r\n")
               if not password:
                   raise ValueError("Configure le mot de passe Radicale dans les réglages de l’app")
+              credentials = (config["username"] + ":" + password).encode()
+              return {"Authorization": "Basic " + base64.b64encode(credentials).decode()}
+
+
+          def export_backup():
+              destination = os.environ.get("BACKUP_EXPORT_DIR")
+              if not destination:
+                  return
               config = read_json(CONFIG, DEFAULT_CONFIG)
               validate_config(config)
-              credentials = (config["username"] + ":" + password).encode()
-              auth = {"Authorization": "Basic " + base64.b64encode(credentials).decode()}
+              auth = credentials_for(config)
+              principal = config["server"].rstrip("/") + "/" + config["username"] + "/"
+              status, _, listing = request("PROPFIND", principal,
+                  b'<d:propfind xmlns:d="DAV:"><d:prop><d:displayname/><d:resourcetype/></d:prop></d:propfind>',
+                  {**auth, "Depth": "1", "Content-Type": "application/xml"})
+              require_status(status, (207,))
+              root = ET.fromstring(listing)
+              collections = []
+              for response in root.findall(DAV + "response"):
+                  types = response.find(".//" + DAV + "resourcetype")
+                  if types is None:
+                      continue
+                  if types.find(CAL + "calendar") is not None:
+                      extension = "ics"
+                  elif types.find("{urn:ietf:params:xml:ns:carddav}addressbook") is not None:
+                      extension = "vcf"
+                  else:
+                      continue
+                  href = response.findtext(DAV + "href")
+                  if not href:
+                      raise ValueError("Collection sans adresse")
+                  url = urllib.parse.urljoin(principal, href)
+                  if not url.startswith(principal) or url == principal:
+                      raise ValueError("Collection hors du compte")
+                  name = response.findtext(".//" + DAV + "displayname") or href
+                  collections.append((url, name, extension))
+              if not collections:
+                  raise ValueError("Aucune collection à exporter")
+              files = {"calendars.json": json.dumps(config, indent=2, ensure_ascii=False).encode()}
+              manifest = []
+              for url, name, extension in sorted(collections):
+                  status, _, content = request("GET", url, headers=auth)
+                  require_status(status, (200,))
+                  marker = b"BEGIN:VCALENDAR" if extension == "ics" else b"BEGIN:VCARD"
+                  if marker not in content and not (extension == "vcf" and not content.strip()):
+                      raise ValueError("Export de collection vide ou invalide")
+                  filename = hashlib.sha256(url.encode()).hexdigest()[:20] + "." + extension
+                  files[filename] = content
+                  manifest.append({"name": name, "collection": urllib.parse.urlsplit(url).path, "file": filename})
+              files["manifest.json"] = json.dumps(manifest, indent=2, ensure_ascii=False).encode()
+              archive = io.BytesIO()
+              with zipfile.ZipFile(archive, "w") as output:
+                  for filename, content in sorted(files.items()):
+                      info = zipfile.ZipInfo(filename)
+                      info.compress_type = zipfile.ZIP_DEFLATED
+                      info.external_attr = 0o600 << 16
+                      output.writestr(info, content)
+              target = Path(destination) / "calendar-export.zip"
+              data = archive.getvalue()
+              if target.exists() and target.read_bytes() == data:
+                  LOG.info("Export de sauvegarde inchangé (%d collections)", len(collections))
+                  return
+              temporary = target.with_suffix(".tmp")
+              fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+              with os.fdopen(fd, "wb") as stream:
+                  stream.write(data)
+              os.replace(temporary, target)
+              LOG.info("Export de sauvegarde enregistré (%d collections)", len(collections))
+
+
+          def sync_all():
+              config = read_json(CONFIG, DEFAULT_CONFIG)
+              validate_config(config)
+              auth = credentials_for(config)
               state = read_json(STATE, {})
               messages = []
               for calendar in config["calendars"]:
@@ -361,6 +433,10 @@ services:
                       STATUS["message"] = " | ".join(messages) or "Aucun abonnement actif"
                   except Exception as error:
                       STATUS["message"] = str(error) if isinstance(error, ValueError) else type(error).__name__
+                  try:
+                      export_backup()
+                  except Exception as error:
+                      LOG.error("Export de sauvegarde en échec (%s)", type(error).__name__)
                   LOG.info("%s", STATUS["message"])
                   time.sleep(interval * 3600)
 

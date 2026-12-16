@@ -60,6 +60,19 @@ même si celui-ci ne contient légitimement aucun événement. Elle refuse les
 redirections HTTP et les autres types de composants. Les calendriers de
 destination sont destinés à la copie du flux.
 
+## Export pour une sauvegarde externe
+
+Si `BACKUP_EXPORT_DIR` désigne un dossier monté en écriture, le programme
+produit `calendar-export.zip` à chaque passage. L’archive contient les
+collections CalDAV et CardDAV du compte, leur inventaire et `calendars.json`.
+Elle est remplacée uniquement après la lecture réussie des collections.
+Elle contient des données personnelles en clair sur Umbrel. Configure le
+chiffrement de l’outil de sauvegarde avant de l’envoyer dans le cloud.
+
+Cet export permet de réimporter les calendriers et contacts. Pour une
+restauration complète du serveur, conserve aussi une sauvegarde des données
+Radicale et des réglages Umbrel, notamment les identifiants.
+
 ## Sources du paquet
 
 `sync.py` contient le programme. Après modification, exécute
