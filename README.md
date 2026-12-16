@@ -6,8 +6,8 @@ Repository: https://github.com/rootasjey/umbrel-up-to-date-apps
 
 ## Apps
 
-- **Radicale** stores calendars and contacts using CalDAV and CardDAV.
-- **Mitra** provides the first calendar interface and connects to Radicale.
+- **Radicale** (`up-to-date-calendar-radicale`) stores calendars and contacts using CalDAV and CardDAV.
+- **Mitra** (`up-to-date-calendar-mitra`) provides the first calendar interface and connects to Radicale.
 - **Calino** is planned after the Radicale and Mitra setup is validated.
 
 The app packages pin upstream versions and image digests. Updates are deliberate and will be recorded in each package's release notes.

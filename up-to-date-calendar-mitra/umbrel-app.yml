@@ -1,0 +1,27 @@
+manifestVersion: 2.0
+id: up-to-date-calendar-mitra
+name: Mitra
+icon: https://raw.githubusercontent.com/a11delavar/mitra/v0.9.0/assets/mitra.svg
+category: files
+version: "0.9.0.1"
+tagline: Calendar and task planning
+
+description: >-
+  Plan events and tasks in one timeline. Connect Mitra to the Radicale server
+  installed from this store so your calendar remains available to other CalDAV apps.
+developer: a11delavar
+website: https://mitracal.com/
+gallery:
+  - https://raw.githubusercontent.com/dennysubke/dennys-umbrel-app-gallery/main/denny-mitra/1.jpg
+  - https://raw.githubusercontent.com/dennysubke/dennys-umbrel-app-gallery/main/denny-mitra/2.jpg
+submitter: rootasjey
+submission: https://github.com/rootasjey/umbrel-up-to-date-apps
+repo: https://github.com/a11delavar/mitra
+support: https://github.com/a11delavar/mitra/issues
+port: 3000
+path: ""
+storage:
+  dataRoot: data
+requiresHttps: true
+dependencies:
+  - up-to-date-calendar-radicale
