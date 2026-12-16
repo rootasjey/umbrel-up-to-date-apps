@@ -8,11 +8,17 @@ services:
   server:
     image: ghcr.io/kozea/radicale:3.9.3@sha256:93f3677e53cab716562b33fa377457ffc994f684ef7df3764ec391bc51b42797
     user: "1000:1000"
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD}
     entrypoint: ["/bin/sh", "-ec"]
     command:
       - |
+        : "$${APP_PASSWORD:?APP_PASSWORD is required}"
         if [ ! -s /var/lib/radicale/users ]; then
           printf '%s\n' "$$APP_PASSWORD" | htpasswd -B -i -c /var/lib/radicale/users radicale
+        elif printf '\n' | htpasswd -v -i /var/lib/radicale/users radicale >/dev/null 2>&1; then
+          # Repair the empty password created by earlier package versions.
+          printf '%s\n' "$$APP_PASSWORD" | htpasswd -B -i /var/lib/radicale/users radicale
         fi
         exec /app/bin/python /app/bin/radicale \
           --hosts 0.0.0.0:5232,[::]:5232 \
