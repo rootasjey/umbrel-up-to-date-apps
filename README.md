@@ -1,6 +1,8 @@
-# Personal Calendar Store for umbrelOS
+# Personal Up-to-Date App Store for umbrelOS
 
-An unofficial personal Community App Store for installing a CalDAV calendar stack from the Umbrel home screen.
+An unofficial personal Community App Store for installing useful apps from the Umbrel home screen, with a focus on current upstream versions and apps missing from or lagging behind the official store.
+
+Repository: https://github.com/rootasjey/umbrel-up-to-date-apps
 
 ## Apps
 
