@@ -15,7 +15,6 @@ services:
           printf '%s\n' "$$APP_PASSWORD" | htpasswd -B -i -c /var/lib/radicale/users radicale
         fi
         exec /app/bin/python /app/bin/radicale \
-          --server-type hypercorn \
           --hosts 0.0.0.0:5232,[::]:5232 \
           --auth-type htpasswd \
           --auth-htpasswd-filename /var/lib/radicale/users \
