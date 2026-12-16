@@ -1,0 +1,27 @@
+manifestVersion: 2.0
+id: calendar-radicale
+name: Radicale
+icon: https://raw.githubusercontent.com/Kozea/Radicale/v3.9.3/radicale/web/internal_data/css/icon.png
+category: networking
+version: "3.9.3.1"
+tagline: Personal CalDAV and CardDAV server
+description: >-
+  A private calendar and contact server for your Umbrel. Connect calendar apps
+  over CalDAV and CardDAV using a dedicated Radicale account.
+developer: Kozea
+website: https://radicale.org/
+gallery:
+  - https://raw.githubusercontent.com/dennysubke/dennys-umbrel-app-gallery/main/denny-radicale/1.jpg
+  - https://raw.githubusercontent.com/dennysubke/dennys-umbrel-app-gallery/main/denny-radicale/2.jpg
+submitter: rootasjey
+submission: https://github.com/rootasjey/umbrel-calendar-store
+repo: https://github.com/Kozea/Radicale
+support: https://github.com/Kozea/Radicale/issues
+port: 5232
+path: ""
+storage:
+  dataRoot: data
+defaultUsername: radicale
+deterministicPassword: true
+requiresHttps: true
+dependencies: []

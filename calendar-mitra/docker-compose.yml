@@ -1,0 +1,34 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: calendar-mitra_web_1
+      APP_PORT: 3000
+      PROXY_AUTH_ADD: "true"
+
+  web:
+    image: ghcr.io/a11delavar/mitra:0.9.0@sha256:8420cdb7fdc9ff07e4b1602cb317b8976611806b607fd63d242311e95e94fd65
+    user: "1000:1000"
+    init: true
+    restart: on-failure
+    read_only: true
+    cap_drop:
+      - ALL
+    # Keep the container from gaining new host privileges if compromised.
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      MITRA_UPDATE_CHECK: "off"
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/data
+    tmpfs:
+      - /tmp
+    networks:
+      default: {}
+      calendar_dav: {}
+
+# Keep the default network for app_proxy and join Radicale over the external shared network.
+networks:
+  default: {}
+  calendar_dav:
+    external: true
+    name: umbrel-calendar-dav
