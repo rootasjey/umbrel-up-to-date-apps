@@ -3,7 +3,7 @@ id: up-to-date-calendar-radicale
 name: Radicale
 icon: https://raw.githubusercontent.com/Kozea/Radicale/v3.9.3/radicale/web/internal_data/css/icon.png
 category: networking
-version: "3.9.3.2"
+version: "3.9.3.3"
 tagline: Personal CalDAV and CardDAV server
 description: >-
   A private calendar and contact server for your Umbrel. Connect calendar apps
