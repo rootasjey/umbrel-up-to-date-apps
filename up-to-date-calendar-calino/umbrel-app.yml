@@ -1,0 +1,21 @@
+manifestVersion: 2.0
+id: up-to-date-calendar-calino
+name: Calino
+icon: https://raw.githubusercontent.com/Ivan-Malinovski/calino/v0.44.0/public/calino-icon.svg
+category: files
+version: "0.44.0.1"
+tagline: Browser calendar client for CalDAV
+description: >-
+  Use Calino to manage calendars, tasks and journals. Connect to the Radicale
+  server from this store using the local /dav/ route.
+developer: Ivan Malinovski
+website: https://calino.io/
+submitter: rootasjey
+submission: https://github.com/rootasjey/umbrel-up-to-date-apps
+repo: https://github.com/Ivan-Malinovski/calino
+support: https://github.com/Ivan-Malinovski/calino/issues
+port: 3001
+path: ""
+requiresHttps: true
+dependencies:
+  - up-to-date-calendar-radicale

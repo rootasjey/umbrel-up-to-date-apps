@@ -1,0 +1,56 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: up-to-date-calendar-calino_web_1
+      APP_PORT: 8080
+      PROXY_AUTH_ADD: "true"
+
+  web:
+    image: ghcr.io/ivan-malinovski/calino:0.44.0@sha256:232e0136961b09d1ac1fab462057276f76a20fa15455981d863b2dcd9d18f40e
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        cat > /tmp/CalinoCaddyfile <<'EOF'
+        :8080 {
+          encode gzip
+          header {
+            X-Content-Type-Options nosniff
+            Referrer-Policy strict-origin-when-cross-origin
+            X-Frame-Options SAMEORIGIN
+            -Server
+          }
+          redir /dav /dav/ 308
+          redir /.well-known/caldav /dav/ 301
+          redir /.well-known/carddav /dav/ 301
+          handle_path /dav/* {
+            reverse_proxy http://radicale:5232 {
+              header_up X-Script-Name /dav
+            }
+          }
+          handle {
+            root * /srv
+            try_files {path} /index.html
+            file_server
+          }
+        }
+        EOF
+        exec caddy run --config /tmp/CalinoCaddyfile --adapter caddyfile
+    restart: on-failure
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp
+      - /data
+      - /config
+    networks:
+      default: {}
+      calendar_dav: {}
+
+networks:
+  default: {}
+  calendar_dav:
+    external: true
+    name: umbrel-calendar-dav
