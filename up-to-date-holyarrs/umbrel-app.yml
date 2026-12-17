@@ -1,0 +1,25 @@
+manifestVersion: 2.0
+id: up-to-date-holyarrs
+name: HolyArrs
+icon: https://raw.githubusercontent.com/HolyArrs/HolyArrs/1.4.3/app/frontend/static/brand/icon-512.png
+category: media
+version: "1.4.3"
+tagline: Manage movies, shows and music in one place
+description: >-
+  HolyArrs brings movie, show and music management together. Connect an
+  existing downloader and indexers after reviewing the automation settings.
+  This package starts without access to your media folders for a safer first
+  setup. Add the folders you need in Umbrel app settings after verifying paths.
+developer: HolyArrs
+website: https://holyarrs.com/
+submitter: rootasjey
+submission: https://github.com/rootasjey/umbrel-up-to-date-apps
+repo: https://github.com/HolyArrs/HolyArrs
+support: https://github.com/HolyArrs/HolyArrs/issues
+port: 6262
+path: ""
+storage:
+  dataRoot: data
+dependencies: []
+releaseNotes: >-
+  Initial package with HolyArrs 1.4.3. Media folders are not mounted by default.

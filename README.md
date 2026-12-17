@@ -13,6 +13,8 @@ Repository: https://github.com/rootasjey/umbrel-up-to-date-apps
 
 The app packages pin upstream versions and image digests. Updates are deliberate and will be recorded in each package's release notes.
 
+- **HolyArrs** (`up-to-date-holyarrs`) combines movie, series and music management. Media folders are not mounted by default.
+
 ## Network and access
 
 Umbrel runs apps in separate Compose stacks. Radicale creates the explicitly named `umbrel-calendar-dav` Docker bridge. Mitra joins it and connects to the Radicale service as `radicale` on port `5232`.
