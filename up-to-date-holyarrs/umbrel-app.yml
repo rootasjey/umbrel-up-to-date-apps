@@ -3,7 +3,7 @@ id: up-to-date-holyarrs
 name: HolyArrs
 icon: https://raw.githubusercontent.com/HolyArrs/HolyArrs/1.4.3/app/frontend/static/brand/icon-512.png
 category: media
-version: "1.4.3"
+version: "1.4.3.1"
 tagline: Manage movies, shows and music in one place
 description: >-
   HolyArrs brings movie, show and music management together. Connect an
@@ -22,4 +22,4 @@ storage:
   dataRoot: data
 dependencies: []
 releaseNotes: >-
-  Initial package with HolyArrs 1.4.3. Media folders are not mounted by default.
+  Allow access through umbrel.local while keeping Umbrel proxy authentication. Media folders remain unmounted by default.
