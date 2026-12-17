@@ -30,3 +30,5 @@ This store is community maintained and is not reviewed by Umbrel. Check upstream
 ## Development status
 
 Radicale 3.9.3 and Mitra 0.9.0 are prepared as local package drafts. The shared network, generated CalDAV credential, Tailscale HTTPS route, and sync behavior still need an Umbrel installation check.
+
+For every app version bump, update `releaseNotes` in the app manifest with a short summary of changes and any migration steps.

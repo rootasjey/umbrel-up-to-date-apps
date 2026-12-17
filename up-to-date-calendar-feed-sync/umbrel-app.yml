@@ -20,3 +20,7 @@ storage:
   dataRoot: data
 dependencies:
   - up-to-date-calendar-radicale
+releaseNotes: >-
+  Calendar Feed Sync utilise désormais une image Docker publiée séparément
+  sur GHCR. La configuration et les données persistantes restent dans le
+  dossier de l’application.
