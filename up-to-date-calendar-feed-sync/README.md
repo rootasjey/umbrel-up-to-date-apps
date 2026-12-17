@@ -73,8 +73,8 @@ Cet export permet de réimporter les calendriers et contacts. Pour une
 restauration complète du serveur, conserve aussi une sauvegarde des données
 Radicale et des réglages Umbrel, notamment les identifiants.
 
-## Sources du paquet
+## Sources du programme
 
-`sync.py` contient le programme. Après modification, exécute
-`python3 render-compose.py` dans ce dossier pour intégrer le programme dans
-le fichier Compose utilisé par Umbrel.
+Le code Python et les versions de l’image sont publiés dans
+[calendar-feed-sync](https://github.com/rootasjey/calendar-feed-sync).
+Le fichier Compose utilise une image GHCR versionnée.

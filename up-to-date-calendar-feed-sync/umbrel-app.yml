@@ -3,7 +3,7 @@ id: up-to-date-calendar-feed-sync
 name: Calendar Feed Sync
 icon: https://raw.githubusercontent.com/rootasjey/umbrel-up-to-date-apps/main/up-to-date-calendar-feed-sync/icon.svg
 category: automation
-version: "0.1.2"
+version: "0.1.3"
 tagline: Synchronize ICS feeds to CalDAV
 description: >-
   Periodically copies configured ICS calendar feeds into dedicated Radicale
