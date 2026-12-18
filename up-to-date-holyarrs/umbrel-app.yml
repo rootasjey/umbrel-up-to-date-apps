@@ -23,3 +23,5 @@ storage:
 dependencies: []
 releaseNotes: >-
   Allow access through umbrel.local while keeping Umbrel proxy authentication. Media folders remain unmounted by default.
+
+gallery: []

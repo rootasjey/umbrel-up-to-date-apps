@@ -19,3 +19,5 @@ path: ""
 requiresHttps: true
 dependencies:
   - up-to-date-calendar-radicale
+
+gallery: []
