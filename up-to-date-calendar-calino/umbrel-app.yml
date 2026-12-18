@@ -20,4 +20,7 @@ requiresHttps: true
 dependencies:
   - up-to-date-calendar-radicale
 
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/rootasjey/umbrel-up-to-date-apps/main/gallery/calino-month.webp
+  - https://raw.githubusercontent.com/rootasjey/umbrel-up-to-date-apps/main/gallery/calino-tasks.webp
+  - https://raw.githubusercontent.com/rootasjey/umbrel-up-to-date-apps/main/gallery/calino-journal.webp

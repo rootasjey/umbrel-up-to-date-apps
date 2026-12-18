@@ -24,4 +24,5 @@ dependencies: []
 releaseNotes: >-
   Allow access through umbrel.local while keeping Umbrel proxy authentication. Media folders remain unmounted by default.
 
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/rootasjey/umbrel-up-to-date-apps/main/gallery/holyarrs-dark.webp

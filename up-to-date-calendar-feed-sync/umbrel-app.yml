@@ -25,4 +25,5 @@ releaseNotes: >-
   sur GHCR. La configuration et les données persistantes restent dans le
   dossier de l’application.
 
-gallery: []
+gallery:
+  - https://raw.githubusercontent.com/rootasjey/umbrel-up-to-date-apps/main/gallery/calendar-feed-sync.png
